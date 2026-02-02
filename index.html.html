@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name | Portfolio</title>
+
+<style>
+/* ---------- THEME VARIABLES ---------- */
+:root {
+    --bg: #0b1120;
+    --card: rgba(255,255,255,0.08);
+    --border: rgba(255,255,255,0.18);
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+}
+
+.light {
+    --bg: #f8fafc;
+    --card: rgba(255,255,255,0.7);
+    --border: rgba(0,0,0,0.1);
+    --text: #0f172a;
+    --muted: #475569;
+}
+
+/* ---------- RESET ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+}
+
+/* ---------- NAVBAR ---------- */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(14px);
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    margin-left: 1.2rem;
+    font-weight: 500;
+}
+
+.toggle {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text);
+}
+
+/* ---------- HERO ---------- */
+header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+header h1 {
+    font-size: 3rem;
+}
+
+header p {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 1.2rem;
+}
+
+/* ---------- SECTIONS ---------- */
+section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 5rem 1.5rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s ease;
+}
+
+section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    font-size: 2.3rem;
+}
+
+/* ---------- GLASS CARDS ---------- */
+.glass {
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ---------- ABOUT ---------- */
+.about p {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ---------- SKILLS ---------- */
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+}
+
+.skill {
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.skill:hover {
+    transform: translateY(-8px);
+}
+
+/* ---------- PROJECTS ---------- */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.project {
+    padding: 1.8rem;
+    transition: transform 0.3s;
+}
+
+.project:hover {
+    transform: translateY(-10px);
+}
+
+.project p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* ---------- CONTACT ---------- */
+.contact {
+    text-align: center;
+}
+
+.contact a {
+    display: inline-block;
+    margin-top: 1.5rem;
+    background: var(--primary);
+    color: white;
+    padding: 0.9rem 2.2rem;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-container">
+        <strong>Denys Vale</strong>
+        <div>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+            <button class="toggle" onclick="toggleTheme()">🌙</button>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <h1>Denys Vale</h1>
+    <p>Just a random nobody existed in this world</p>
+</header>
+
+<section id="about" class="about glass">
+    <h2>About Me</h2>
+    <p>
+        Nothing much important to show about me. You can say I'm a boring person
+    </p>
+</section>
+
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+        <div class="skill glass">Running</div>
+        <div class="skill glass">Nothing Much</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+        <div class="project glass">
+            <h3>Portfolio Website</h3>
+            <p>Just trying some few things</p>
+        </div>
+</section>
+
+<section id="contact" class="contact glass">
+    <h2>Contact</h2>
+    <p>Just contact me through my email if you like 🚀</p>
+    <a href="mapletree6374@gmail.com">Email Me</a>
+</section>
+
+<footer>
+    © 2026 Denys Vale. All rights reserved.
+</footer>
+
+<script>
+/* ---------- THEME TOGGLE ---------- */
+const body = document.body;
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "light") body.classList.add("light");
+
+function toggleTheme() {
+    body.classList.toggle("light");
+    localStorage.setItem("theme", body.classList.contains("light") ? "light" : "dark");
+}
+
+/* ---------- SCROLL ANIMATION ---------- */
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.2 });
+
+sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
